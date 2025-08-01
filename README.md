@@ -4,8 +4,6 @@ A simple Flask web app for real-time AI image generation using a diffusion model
 Users can enter prompts to generate images and instantly preview results in the browser.  
 Includes a per-session 2-minute cooldown for image generation.
 
----
-
 ## Features
 
 - Enter a text prompt and generate AI-created images
