@@ -13,7 +13,7 @@ Includes a per-session 2-minute cooldown for image generation.
 - 2-minute cooldown enforced per user session
 - Easy deployment to Heroku
 
-## Reparation
+## Preparation
 - Install the CLI Plugin
 ```
 heroku plugins:install @heroku/plugin-ai
