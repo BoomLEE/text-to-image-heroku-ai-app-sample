@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>AI画像生成デモ</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        form { margin-bottom: 2em; }
+        img { border-radius: 8px; max-width: 80vw; max-height: 60vh; box-shadow: 0 4px 16px #0002;}
+        .msg { color: red; }
+    </style>
+</head>
+<body>
+    <h1>AI画像生成デモ</h1>
+    <form method="post">
+        <label>
+            プロンプト: <input name="prompt" type="text" size="60" value="{{ user_prompt|e }}">
+        </label><br><br>
+        <label>
+            ネガティブプロンプト: <input name="negative_prompt" type="text" size="60">
+        </label><br><br>
+        <button type="submit">生成</button>
+    </form>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="msg">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    {% if image_b64 %}
+        <h2>生成画像</h2>
+        <img src="data:image/png;base64,{{ image_b64 }}">
+    {% endif %}
+</body>
+</html>
+
