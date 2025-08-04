@@ -37,7 +37,6 @@ def open_image_file(filename):
 def parse_image_output(response, payload, open_image=False, filename=None):
     if response.status_code == 200:
         result = response.json()
-        #if payload.get("response_format", "url") == "base64":
         if(result["data"][0]["b64_json"]):
             # Generate a default filename if none provided, based on the prompt
             if not filename:
@@ -54,7 +53,7 @@ def parse_image_output(response, payload, open_image=False, filename=None):
             filename = f"last_response.json"
             with open(filename, "w", encoding="utf-8") as f:
                 json.dump(result, f, indent=2, ensure_ascii=False)
-            print("Download the image from:", result["data"][0]["url"])
+            print("An error has occurred. The result has been saved to last_response.json and can be used for debugging.")
     else:
         print(f"Request failed: {response.status_code}, {response.text}")
 
@@ -78,6 +77,7 @@ def generate_image(payload, open_image=False, filename=None):
     }
     endpoint_url =  ENV_VARS['DIFFUSION_URL'] + "/v1/images/generations"
     print("endpoint URL: "+ endpoint_url)
+    print("payload"+ payload)
     response = requests.post(endpoint_url, headers=HEADERS, data=json.dumps(payload))
 
     parse_image_output(response=response, payload=payload, open_image=open_image, filename=filename)
